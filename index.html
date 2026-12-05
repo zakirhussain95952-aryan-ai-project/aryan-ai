@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARYAN AI — কথা বলুন, চ্যাট করুন ও আইডিয়া নিন</title>
+  <title>ARYAN AI — আমার বাংলা এআই ক্যারেক্টার</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <style>
     * {
@@ -14,7 +14,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #172554 0%, #0b1120 55%, #060a13 100%);
+      background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
       color: #f8fafc;
       display: flex;
       justify-content: center;
@@ -24,145 +24,109 @@
 
     .app-container {
       width: 100%;
-      max-width: 490px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .header {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 4px 2px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo {
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(135deg, #6366f1, #22d3ee);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
+    .brand-title h1 {
       font-size: 20px;
-      color: #0b1120;
-    }
-
-    .title-group h1 {
-      font-size: 19px;
       font-weight: 700;
+      color: #ffffff;
     }
 
-    .title-group p {
+    .brand-title p {
       font-size: 12px;
       color: #94a3b8;
     }
 
-    .voice-toggle {
-      background-color: rgba(99, 102, 241, 0.18);
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      color: #e0e7ff;
-      padding: 6px 12px;
+    .voice-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
       border-radius: 999px;
+      padding: 6px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .avatar-stage {
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
-      border: 1px solid #334155;
+    .character-card {
+      background: #131c31;
+      border: 1px solid #24324d;
       border-radius: 18px;
       padding: 14px;
       display: flex;
       align-items: center;
       gap: 14px;
-      position: relative;
-      overflow: hidden;
     }
 
-    .ai-avatar-box {
-      width: 82px;
-      height: 82px;
-      flex-shrink: 0;
+    .character-visual {
+      width: 86px;
+      height: 86px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #312e81, #0f172a);
-      border: 2px solid #818cf8;
+      background: linear-gradient(145deg, #1d4ed8, #0f172a);
+      border: 2px solid #60a5fa;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: aiFloatMove 4.2s ease-in-out infinite;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.25);
+      flex-shrink: 0;
+      animation: moveCharacter 4s ease-in-out infinite;
     }
 
-    .ai-avatar-box.speaking {
-      animation: aiTalkPulse 0.75s ease-in-out infinite;
-      border-color: #22d3ee;
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.45);
+    .character-visual.active-talk {
+      animation: talkBounce 0.65s ease-in-out infinite;
+      border-color: #38bdf8;
     }
 
-    @keyframes aiFloatMove {
-      0% {
-        transform: translate(0px, 0px) rotate(0deg);
-      }
-      25% {
-        transform: translate(5px, -4px) rotate(2deg);
-      }
-      50% {
-        transform: translate(0px, -6px) rotate(0deg);
-      }
-      75% {
-        transform: translate(-5px, -3px) rotate(-2deg);
-      }
-      100% {
-        transform: translate(0px, 0px) rotate(0deg);
-      }
+    @keyframes moveCharacter {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(5px, -4px); }
+      50% { transform: translate(0px, -6px); }
+      75% { transform: translate(-5px, -3px); }
+      100% { transform: translate(0px, 0px); }
     }
 
-    @keyframes aiTalkPulse {
-      0%, 100% {
-        transform: scale(1) translateY(0px);
-      }
-      50% {
-        transform: scale(1.06) translateY(-3px);
-      }
+    @keyframes talkBounce {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.06) translateY(-3px); }
     }
 
-    .avatar-info h2 {
+    .character-details h2 {
       font-size: 16px;
       font-weight: 700;
       color: #f8fafc;
     }
 
-    .avatar-info p {
+    .character-details p {
       font-size: 12.5px;
       color: #cbd5e1;
       margin-top: 3px;
       line-height: 1.45;
     }
 
-    .status-pill {
+    .status-badge {
       display: inline-block;
-      margin-top: 6px;
-      font-size: 11px;
-      padding: 3px 9px;
+      margin-top: 7px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background-color: rgba(34, 211, 238, 0.15);
-      color: #67e8f9;
-      border: 1px solid rgba(34, 211, 238, 0.35);
+      font-size: 11px;
+      background-color: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
-    .image-preview-card {
-      background-color: #111827;
-      border: 1px solid #1e293b;
+    .image-banner {
+      background: #131c31;
+      border: 1px solid #24324d;
       border-radius: 16px;
       padding: 12px;
       display: flex;
@@ -170,39 +134,37 @@
       gap: 12px;
     }
 
-    .image-art {
-      width: 66px;
-      height: 66px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #4f46e5, #06b6d4, #ec4899);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .image-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      overflow: hidden;
       flex-shrink: 0;
-      animation: imageGlow 5s ease-in-out infinite alternate;
+      border: 1px solid #3b82f6;
+      animation: gentleFloat 4.8s ease-in-out infinite;
     }
 
-    @keyframes imageGlow {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(35deg); }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
-    .image-meta h3 {
-      font-size: 13.5px;
+    .image-text h3 {
+      font-size: 14px;
       font-weight: 700;
       color: #f1f5f9;
     }
 
-    .image-meta p {
+    .image-text p {
       font-size: 12px;
       color: #94a3b8;
       margin-top: 2px;
       line-height: 1.4;
     }
 
-    .chat-box {
-      background-color: rgba(15, 23, 42, 0.9);
-      border: 1px solid #1e293b;
+    .chat-area {
+      background-color: #111827;
+      border: 1px solid #1f2937;
       border-radius: 16px;
       padding: 14px;
       min-height: 210px;
@@ -213,7 +175,7 @@
       gap: 10px;
     }
 
-    .message {
+    .bubble {
       max-width: 88%;
       padding: 11px 13px;
       border-radius: 14px;
@@ -222,32 +184,32 @@
       word-wrap: break-word;
     }
 
-    .bot-msg {
+    .ai-bubble {
       background-color: #1e293b;
-      color: #f1f5f9;
+      color: #f8fafc;
       align-self: flex-start;
       border-bottom-left-radius: 4px;
     }
 
-    .user-msg {
-      background-color: #4f46e5;
+    .user-bubble {
+      background-color: #2563eb;
       color: #ffffff;
       align-self: flex-end;
       border-bottom-right-radius: 4px;
     }
 
-    .quick-buttons {
+    .action-row {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 2px;
     }
 
-    .quick-buttons::-webkit-scrollbar {
+    .action-row::-webkit-scrollbar {
       display: none;
     }
 
-    .quick-btn {
+    .pill-btn {
       background-color: #1e293b;
       color: #e2e8f0;
       border: 1px solid #334155;
@@ -258,16 +220,16 @@
       cursor: pointer;
     }
 
-    .quick-btn:active {
+    .pill-btn:active {
       background-color: #334155;
     }
 
-    .input-area {
+    .input-box {
       display: flex;
       gap: 7px;
     }
 
-    .input-area input {
+    .input-box input {
       flex: 1;
       background-color: #131c31;
       border: 1px solid #334155;
@@ -278,11 +240,11 @@
       outline: none;
     }
 
-    .input-area input::placeholder {
+    .input-box input::placeholder {
       color: #64748b;
     }
 
-    .mic-btn {
+    .mic-button {
       background-color: #1e293b;
       color: #f8fafc;
       border: 1px solid #475569;
@@ -292,9 +254,9 @@
       cursor: pointer;
     }
 
-    .send-btn {
-      background-color: #818cf8;
-      color: #0b1120;
+    .send-button {
+      background-color: #60a5fa;
+      color: #090d16;
       border: none;
       border-radius: 12px;
       padding: 0 16px;
@@ -306,208 +268,213 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- হেডার -->
-    <div class="header">
-      <div class="brand">
-        <div class="logo">A</div>
-        <div class="title-group">
-          <h1>ARYAN AI</h1>
-          <p>আপনার কথা বলা ও চ্যাট অ্যাসিস্টেন্ট</p>
-        </div>
+    <!-- উপরের হেডার -->
+    <div class="top-bar">
+      <div class="brand-title">
+        <h1>ARYAN AI</h1>
+        <p>আমার বাংলা এআই ক্যারেক্টার অ্যাসিস্টেন্ট</p>
       </div>
-      <button class="voice-toggle" id="voiceToggleBtn" onclick="toggleSpeak()">কথা বলা: চালু</button>
+      <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">কথা বলা: চালু</button>
     </div>
 
-    <!-- স্ক্রিনে নড়াচড়া করা এআই ছবি/অবতার -->
-    <div class="avatar-stage">
-      <div class="ai-avatar-box" id="aiAvatar">
-        <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="14" y="16" width="36" height="32" rx="12" fill="#e0e7ff" />
-          <circle cx="25" cy="31" r="4" fill="#1e1b4b" />
-          <circle cx="39" cy="31" r="4" fill="#1e1b4b" />
-          <path d="M25 40C27.5 42.5 36.5 42.5 39 40" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round" />
-          <line x1="32" y1="8" x2="32" y2="16" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" />
-          <circle cx="32" cy="7" r="3" fill="#22d3ee" />
+    <!-- এআই ক্যারেক্টারের ছবি ও নড়াচড়া -->
+    <div class="character-card">
+      <div class="character-visual" id="characterBox">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="44" r="24" fill="#dbeafe" />
+          <circle cx="32" cy="40" r="4.5" fill="#0f172a" />
+          <circle cx="48" cy="40" r="4.5" fill="#0f172a" />
+          <circle cx="33.5" cy="38.5" r="1.5" fill="#ffffff" />
+          <circle cx="49.5" cy="38.5" r="1.5" fill="#ffffff" />
+          <path d="M31 51C34 55 46 55 49 51" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M20 28C25 16 55 16 60 28" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+          <circle cx="40" cy="11" r="4" fill="#38bdf8" />
         </svg>
       </div>
-      <div class="avatar-info">
-        <h2>ARYAN AI ক্যারেক্টার</h2>
-        <p>আমি স্ক্রিনে নড়াচড়া করছি, আপনার কথা শুনছি ও উত্তর দিচ্ছি।</p>
-        <span class="status-pill" id="statusText">রেডি · কথা বলার জন্য প্রস্তুত</span>
+      <div class="character-details">
+        <h2>আরিয়ান এআই ক্যারেক্টার</h2>
+        <p>আমি স্ক্রিনে নড়াচড়া করছি, আপনার কথা শুনছি ও বাংলায় উত্তর দিচ্ছি।</p>
+        <span class="status-badge" id="statusLabel">প্রস্তুত · কথা বলার জন্য রেডি</span>
       </div>
     </div>
 
-    <!-- এআই ইমেজ কার্ড -->
-    <div class="image-preview-card">
-      <div class="image-art" id="imageArtBox">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="3" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <path d="M21 15l-5-5L5 21" />
+    <!-- ছবির সেকশন -->
+    <div class="image-banner">
+      <div class="image-thumb">
+        <svg width="68" height="68" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+          <rect width="80" height="80" fill="url(#skyGrad)" />
+          <circle cx="58" cy="22" r="10" fill="#fde047" />
+          <polygon points="0,80 28,36 54,80" fill="#1e3a8a" />
+          <polygon points="34,80 58,44 80,80" fill="#0f172a" />
         </svg>
       </div>
-      <div class="image-meta">
-        <h3 id="imageTitle">এআই ইমেজ ভিজ্যুয়াল ও প্রম্পট</h3>
-        <p id="imageDesc">"ইমেজ আইডিয়া দাও" বা কোনো ছবির বর্ণনা লিখলে এখানে সুন্দর ইমেজ আইডিয়া তৈরি হবে।</p>
+      <div class="image-text">
+        <h3 id="imgHeading">এআই ইমেজ কর্নার</h3>
+        <p id="imgSubtext">ইমেজ বা ছবির আইডিয়া চাইলে এখানে নতুন বর্ণনা ও ধারণা দেখাবে।</p>
       </div>
     </div>
 
     <!-- চ্যাট বক্স -->
-    <div class="chat-box" id="chatBox">
-      <div class="message bot-msg">
-        নমস্কার! আমি ARYAN AI। আপনি আমার সাথে কথা বলতে পারেন, প্রশ্ন করতে পারেন বা এআই ইমেজ আইডিয়া চাইতে পারেন।
+    <div class="chat-area" id="chatArea">
+      <div class="bubble ai-bubble">
+        নমস্কার! আমি ARYAN AI। আপনি আমার সাথে কথা বলতে পারেন, প্রশ্ন করতে পারেন বা যেকোনো আইডিয়া চাইতে পারেন।
       </div>
     </div>
 
     <!-- কুইক বাটন -->
-    <div class="quick-buttons">
-      <button class="quick-btn" onclick="quickAsk('আমার সাথে কথা বলো এবং পরামর্শ দাও')">কথা বলো</button>
-      <button class="quick-btn" onclick="quickAsk('একটি সুন্দর এআই ইমেজ আইডিয়া ও প্রম্পট দাও')">এআই ইমেজ</button>
-      <button class="quick-btn" onclick="quickAsk('নতুন ভিডিও ও কন্টেন্ট আইডিয়া দাও')">ভিডিও আইডিয়া</button>
-      <button class="quick-btn" onclick="quickAsk('দৈনন্দিন কাজের সহজ উত্তর দাও')">সব উত্তর</button>
+    <div class="action-row">
+      <button class="pill-btn" onclick="askQuick('আমার সাথে কথা বলো')">কথা বলো</button>
+      <button class="pill-btn" onclick="askQuick('একটি সুন্দর এআই ইমেজ আইডিয়া দাও')">এআই ইমেজ</button>
+      <button class="pill-btn" onclick="askQuick('নতুন ভিডিও বা কন্টেন্ট আইডিয়া দাও')">ভিডিও আইডিয়া</button>
+      <button class="pill-btn" onclick="askQuick('কাজের সহজ উত্তর দাও')">সব উত্তর</button>
     </div>
 
-    <!-- ইনপুট ও মাইক -->
-    <div class="input-area">
-      <input type="text" id="userInput" placeholder="লিখুন বা কথা বলুন..." onkeypress="handleKey(event)" />
-      <button class="mic-btn" id="micBtn" onclick="startListening()" title="কথা বলে প্রশ্ন করুন">🎙️</button>
-      <button class="send-btn" onclick="sendMessage()">পাঠান</button>
+    <!-- মেসেজ লেখার বক্স -->
+    <div class="input-box">
+      <input type="text" id="msgInput" placeholder="বাংলায় লিখুন বা কথা বলুন..." onkeypress="onEnterKey(event)" />
+      <button class="mic-button" onclick="listenVoice()" title="কথা বলে প্রশ্ন করুন">🎙️</button>
+      <button class="send-button" onclick="sendChat()">পাঠান</button>
     </div>
   </div>
 
   <script>
-    const chatBox = document.getElementById("chatBox");
-    const userInput = document.getElementById("userInput");
-    const aiAvatar = document.getElementById("aiAvatar");
-    const statusText = document.getElementById("statusText");
-    const voiceToggleBtn = document.getElementById("voiceToggleBtn");
-    const imageTitle = document.getElementById("imageTitle");
-    const imageDesc = document.getElementById("imageDesc");
+    const chatArea = document.getElementById("chatArea");
+    const msgInput = document.getElementById("msgInput");
+    const characterBox = document.getElementById("characterBox");
+    const statusLabel = document.getElementById("statusLabel");
+    const voiceBtn = document.getElementById("voiceBtn");
+    const imgHeading = document.getElementById("imgHeading");
+    const imgSubtext = document.getElementById("imgSubtext");
 
-    let speakEnabled = true;
+    let voiceOn = true;
 
-    function toggleSpeak() {
-      speakEnabled = !speakEnabled;
-      voiceToggleBtn.textContent = speakEnabled ? "কথা বলা: চালু" : "কথা বলা: বন্ধ";
-      if (!speakEnabled && "speechSynthesis" in window) {
+    function toggleVoice() {
+      voiceOn = !voiceOn;
+      voiceBtn.textContent = voiceOn ? "কথা বলা: চালু" : "কথা বলা: বন্ধ";
+      if (!voiceOn && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     }
 
-    function speakText(text) {
-      if (!speakEnabled || !("speechSynthesis" in window)) return;
+    function speakReply(text) {
+      if (!voiceOn || !("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "bn-BD";
-        utter.onstart = () => {
-          aiAvatar.classList.add("speaking");
-          statusText.textContent = "কথা বলছে...";
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = "bn-BD";
+        speech.onstart = () => {
+          characterBox.classList.add("active-talk");
+          statusLabel.textContent = "কথা বলছে...";
         };
-        utter.onend = () => {
-          aiAvatar.classList.remove("speaking");
-          statusText.textContent = "রেডি · কথা বলার জন্য প্রস্তুত";
+        speech.onend = () => {
+          characterBox.classList.remove("active-talk");
+          statusLabel.textContent = "প্রস্তুত · কথা বলার জন্য রেডি";
         };
-        utter.onerror = () => {
-          aiAvatar.classList.remove("speaking");
-          statusText.textContent = "রেডি · কথা বলার জন্য প্রস্তুত";
+        speech.onerror = () => {
+          characterBox.classList.remove("active-talk");
+          statusLabel.textContent = "প্রস্তুত · কথা বলার জন্য রেডি";
         };
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        aiAvatar.classList.remove("speaking");
+        window.speechSynthesis.speak(speech);
+      } catch (err) {
+        characterBox.classList.remove("active-talk");
       }
     }
 
-    function updateImageCard(topic) {
-      imageTitle.textContent = "এআই ইমেজ আইডিয়া: " + topic;
-      imageDesc.textContent = "সিনেমাটিক আলো, পরিষ্কার ব্যাকগ্রাউন্ড ও রঙিন থিমসহ '" + topic + "' বিষয়ক ইমেজ প্রম্পট প্রস্তুত।";
+    function updateImageInfo(topic) {
+      imgHeading.textContent = "ইমেজ আইডিয়া: " + topic;
+      imgSubtext.textContent = "পরিষ্কার রঙ, সুন্দর আলো ও আকর্ষণীয় দৃশ্যসহ '" + topic + "' বিষয়ক ইমেজ ধারণা প্রস্তুত।";
     }
 
-    function addMessage(text, className) {
-      const msg = document.createElement("div");
-      msg.className = "message " + className;
-      msg.textContent = text;
-      chatBox.appendChild(msg);
-      chatBox.scrollTop = chatBox.scrollHeight;
+    function appendBubble(text, typeClass) {
+      const div = document.createElement("div");
+      div.className = "bubble " + typeClass;
+      div.textContent = text;
+      chatArea.appendChild(div);
+      chatArea.scrollTop = chatArea.scrollHeight;
     }
 
-    function getReply(question) {
-      const q = question.toLowerCase();
+    function buildAnswer(query) {
+      const q = query.toLowerCase();
 
       if (q.includes("ইমেজ") || q.includes("ছবি") || q.includes("image")) {
-        updateImageCard(question);
-        return "এআই ইমেজ আইডিয়া: আপনি যে দৃশ্য চান (যেমন—রঙিন কার্টুন, সিনেম্যাটিক পোর্ট্রেট বা প্রাকৃতিক দৃশ্য), তার আলো, রঙ ও পরিবেশ পরিষ্কারভাবে লিখলে দারুণ ইমেজ প্রম্পট তৈরি করা যায়।";
+        updateImageInfo(query);
+        return "এআই ইমেজ আইডিয়া: আপনি কেমন দৃশ্য, রঙ বা ক্যারেক্টার চান তা পরিষ্কারভাবে লিখলে সুন্দর ইমেজ আইডিয়া তৈরি করা যায়।";
       }
 
       if (q.includes("ভিডিও") || q.includes("কন্টেন্ট") || q.includes("video")) {
-        return "ভিডিও ও কন্টেন্ট আইডিয়া: ছোট মজার গল্প, সহজ টিপস বা রঙিন অ্যানিমেশন দৃশ্য দিয়ে দর্শকের মনোযোগ ধরে রাখা সহজ হয়।";
+        return "ভিডিও আইডিয়া: ছোট মজার গল্প, দৈনন্দিন দরকারি টিপস বা রঙিন অ্যানিমেশন দৃশ্য দিয়ে দর্শকের নজর কাড়া যায়।";
       }
 
-      if (q.includes("কথা") || q.includes("কেমন আছ") || q.includes("হ্যালো") || q.includes("নমস্কার") || q.includes("সালাম")) {
-        return "আমি একদম ঠিক আছি! আমি আপনার সাথে কথা বলতে ও সাহায্য করতে প্রস্তুত। বলুন, আজ কী নিয়ে কথা বলব?";
+      if (q.includes("কথা") || q.includes("কেমন") || q.includes("হ্যালো") || q.includes("নমস্কার") || q.includes("সালাম")) {
+        return "আমি ভালো আছি! আমি আপনার সাথে কথা বলতে ও সাহায্য করতে প্রস্তুত। বলুন, আজ কী নিয়ে কথা বলব?";
       }
 
-      return "আপনার প্রশ্ন: \"" + question + "\"। আমি উত্তর দিচ্ছি—সহজভাবে বললে, আপনি যেকোনো বিষয় ছোট ধাপে ভাগ করে কাজ করলে ফলাফল দ্রুত ও সুন্দর আসে।";
+      return "আপনার প্রশ্ন: \"" + query + "\"। সহজভাবে বললে, যেকোনো কাজ ছোট ধাপে ভাগ করে করলে সহজে ও সুন্দরভাবে শেষ করা যায়।";
     }
 
-    function sendMessage() {
-      const text = userInput.value.trim();
+    function sendChat() {
+      const text = msgInput.value.trim();
       if (!text) return;
 
-      addMessage(text, "user-msg");
-      userInput.value = "";
-      statusText.textContent = "উত্তর ভাবছে...";
+      appendBubble(text, "user-bubble");
+      msgInput.value = "";
+      statusLabel.textContent = "উত্তর তৈরি করছে...";
 
       setTimeout(() => {
-        const reply = getReply(text);
-        addMessage(reply, "bot-msg");
-        speakText(reply);
-        if (!speakEnabled || !("speechSynthesis" in window)) {
-          statusText.textContent = "রেডি · কথা বলার জন্য প্রস্তুত";
+        const answer = buildAnswer(text);
+        appendBubble(answer, "ai-bubble");
+        speakReply(answer);
+        if (!voiceOn || !("speechSynthesis" in window)) {
+          statusLabel.textContent = "প্রস্তুত · কথা বলার জন্য রেডি";
         }
       }, 350);
     }
 
-    function quickAsk(text) {
-      userInput.value = text;
-      sendMessage();
+    function askQuick(text) {
+      msgInput.value = text;
+      sendChat();
     }
 
-    function handleKey(event) {
-      if (event.key === "Enter") {
-        sendMessage();
+    function onEnterKey(e) {
+      if (e.key === "Enter") {
+        sendChat();
       }
     }
 
-    function startListening() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        addMessage("এই ব্রাউজারে সরাসরি মাইক্রোফোন ভয়েস সাপোর্ট নেই—আপনি লিখে বা বাটনে চেপে প্রশ্ন করতে পারেন।", "bot-msg");
+    function listenVoice() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        appendBubble("এই ব্রাউজারে মাইক্রোফোন ভয়েস সাপোর্ট নেই—আপনি লিখে বা বাটনে চেপে প্রশ্ন করুন।", "ai-bubble");
         return;
       }
 
-      const recognition = new SpeechRecognition();
-      recognition.lang = "bn-BD";
-      statusText.textContent = "শুনছি... কথা বলুন";
-      aiAvatar.classList.add("speaking");
+      const rec = new SpeechRec();
+      rec.lang = "bn-BD";
+      statusLabel.textContent = "শুনছি... কথা বলুন";
+      characterBox.classList.add("active-talk");
 
-      recognition.onresult = (event) => {
-        const spokenText = event.results[0][0].transcript;
-        userInput.value = spokenText;
-        aiAvatar.classList.remove("speaking");
-        sendMessage();
+      rec.onresult = (ev) => {
+        msgInput.value = ev.results[0][0].transcript;
+        characterBox.classList.remove("active-talk");
+        sendChat();
       };
 
-      recognition.onerror = () => {
-        aiAvatar.classList.remove("speaking");
-        statusText.textContent = "রেডি · কথা বলার জন্য প্রস্তুত";
+      rec.onerror = () => {
+        characterBox.classList.remove("active-talk");
+        statusLabel.textContent = "প্রস্তুত · কথা বলার জন্য রেডি";
       };
 
-      recognition.onend = () => {
-        aiAvatar.classList.remove("speaking");
+      rec.onend = () => {
+        characterBox.classList.remove("active-talk");
       };
 
-      recognition.start();
+      rec.start();
     }
 
     if ("serviceWorker" in navigator) {
@@ -515,4 +482,5 @@
     }
   </script>
 </body>
-</html>
+            </html>
+            
