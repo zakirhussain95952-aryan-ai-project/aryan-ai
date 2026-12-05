@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARYAN AI — আমার বাংলা এআই অ্যাসিস্টেন্ট</title>
+  <title>ARYAN AI — কথা বলুন, চ্যাট করুন ও আইডিয়া নিন</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <style>
     * {
@@ -14,20 +14,20 @@
     }
 
     body {
-      background-color: #0b1120;
+      background: radial-gradient(circle at top, #172554 0%, #0b1120 55%, #060a13 100%);
       color: #f8fafc;
       display: flex;
       justify-content: center;
       min-height: 100vh;
-      padding: 16px;
+      padding: 14px;
     }
 
     .app-container {
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .header {
@@ -40,91 +40,184 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .logo {
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, #6366f1, #818cf8);
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 22px;
+      font-size: 20px;
       color: #0b1120;
     }
 
     .title-group h1 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
-      letter-spacing: 0.4px;
     }
 
     .title-group p {
-      font-size: 13px;
+      font-size: 12px;
       color: #94a3b8;
-      margin-top: 2px;
     }
 
-    .badge {
-      background-color: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #34d399;
-      padding: 5px 10px;
+    .voice-toggle {
+      background-color: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #e0e7ff;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .welcome-card {
-      background-color: #131c31;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 18px;
+    .avatar-stage {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .welcome-card h2 {
-      font-size: 18px;
+    .ai-avatar-box {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #312e81, #0f172a);
+      border: 2px solid #818cf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: aiFloatMove 4.2s ease-in-out infinite;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.25);
+    }
+
+    .ai-avatar-box.speaking {
+      animation: aiTalkPulse 0.75s ease-in-out infinite;
+      border-color: #22d3ee;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.45);
+    }
+
+    @keyframes aiFloatMove {
+      0% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      25% {
+        transform: translate(5px, -4px) rotate(2deg);
+      }
+      50% {
+        transform: translate(0px, -6px) rotate(0deg);
+      }
+      75% {
+        transform: translate(-5px, -3px) rotate(-2deg);
+      }
+      100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+    }
+
+    @keyframes aiTalkPulse {
+      0%, 100% {
+        transform: scale(1) translateY(0px);
+      }
+      50% {
+        transform: scale(1.06) translateY(-3px);
+      }
+    }
+
+    .avatar-info h2 {
+      font-size: 16px;
       font-weight: 700;
-      margin-bottom: 8px;
+      color: #f8fafc;
     }
 
-    .welcome-card p {
-      font-size: 14px;
-      line-height: 1.55;
+    .avatar-info p {
+      font-size: 12.5px;
       color: #cbd5e1;
+      margin-top: 3px;
+      line-height: 1.45;
     }
 
-    .demo-note {
-      background-color: rgba(217, 119, 6, 0.14);
-      border: 1px solid rgba(217, 119, 6, 0.35);
-      color: #fcd34d;
-      border-radius: 14px;
-      padding: 12px 15px;
-      font-size: 13px;
-      line-height: 1.5;
+    .status-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: rgba(34, 211, 238, 0.15);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
     }
 
-    .chat-box {
+    .image-preview-card {
       background-color: #111827;
       border: 1px solid #1e293b;
       border-radius: 16px;
-      padding: 16px;
-      min-height: 240px;
-      max-height: 360px;
-      overflow-y: auto;
+      padding: 12px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 12px;
     }
 
+    .image-art {
+      width: 66px;
+      height: 66px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: imageGlow 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes imageGlow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(35deg); }
+    }
+
+    .image-meta h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .image-meta p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .chat-box {
+      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 210px;
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .message {
-      max-width: 86%;
-      padding: 12px 14px;
+      max-width: 88%;
+      padding: 11px 13px;
       border-radius: 14px;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.55;
       word-wrap: break-word;
     }
@@ -159,8 +252,8 @@
       color: #e2e8f0;
       border: 1px solid #334155;
       border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 8px 13px;
+      font-size: 12.5px;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -171,8 +264,7 @@
 
     .input-area {
       display: flex;
-      gap: 8px;
-      margin-top: auto;
+      gap: 7px;
     }
 
     .input-area input {
@@ -180,9 +272,9 @@
       background-color: #131c31;
       border: 1px solid #334155;
       border-radius: 12px;
-      padding: 13px 14px;
+      padding: 12px 13px;
       color: #f8fafc;
-      font-size: 14px;
+      font-size: 13.5px;
       outline: none;
     }
 
@@ -190,71 +282,146 @@
       color: #64748b;
     }
 
-    .input-area button {
+    .mic-btn {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 0 13px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .send-btn {
       background-color: #818cf8;
       color: #0b1120;
       border: none;
       border-radius: 12px;
-      padding: 0 18px;
+      padding: 0 16px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
-    }
-
-    .input-area button:active {
-      opacity: 0.9;
     }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- উপরের অংশ -->
+    <!-- হেডার -->
     <div class="header">
       <div class="brand">
         <div class="logo">A</div>
         <div class="title-group">
           <h1>ARYAN AI</h1>
-          <p>আমার পার্সোনাল বাংলা এআই অ্যাসিস্টেন্ট</p>
+          <p>আপনার কথা বলা ও চ্যাট অ্যাসিস্টেন্ট</p>
         </div>
       </div>
-      <div class="badge">ভার্সন ১.০ · বাংলা</div>
+      <button class="voice-toggle" id="voiceToggleBtn" onclick="toggleSpeak()">কথা বলা: চালু</button>
     </div>
 
-    <!-- স্বাগত কার্ড -->
-    <div class="welcome-card">
-      <h2>স্বাগতম! আমি ARYAN AI</h2>
-      <p>আপনার সহজ বাংলা এআই অ্যাসিস্টেন্ট। এখানে আপনি সহজ ভাষায় যেকোনো প্রশ্ন করতে পারেন এবং আইডিয়া বা উত্তর পেতে পারেন।</p>
+    <!-- স্ক্রিনে নড়াচড়া করা এআই ছবি/অবতার -->
+    <div class="avatar-stage">
+      <div class="ai-avatar-box" id="aiAvatar">
+        <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="16" width="36" height="32" rx="12" fill="#e0e7ff" />
+          <circle cx="25" cy="31" r="4" fill="#1e1b4b" />
+          <circle cx="39" cy="31" r="4" fill="#1e1b4b" />
+          <path d="M25 40C27.5 42.5 36.5 42.5 39 40" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round" />
+          <line x1="32" y1="8" x2="32" y2="16" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" />
+          <circle cx="32" cy="7" r="3" fill="#22d3ee" />
+        </svg>
+      </div>
+      <div class="avatar-info">
+        <h2>ARYAN AI ক্যারেক্টার</h2>
+        <p>আমি স্ক্রিনে নড়াচড়া করছি, আপনার কথা শুনছি ও উত্তর দিচ্ছি।</p>
+        <span class="status-pill" id="statusText">রেডি · কথা বলার জন্য প্রস্তুত</span>
+      </div>
     </div>
 
-    <!-- ছোট নোট -->
-    <div class="demo-note">
-      এটি এখন সহজ বাংলা ইন্টারফেস ভার্সন। নিচের বাটনে চাপ দিয়ে বা প্রশ্ন লিখে এখনই উত্তর পরীক্ষা করে দেখতে পারেন।
+    <!-- এআই ইমেজ কার্ড -->
+    <div class="image-preview-card">
+      <div class="image-art" id="imageArtBox">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path d="M21 15l-5-5L5 21" />
+        </svg>
+      </div>
+      <div class="image-meta">
+        <h3 id="imageTitle">এআই ইমেজ ভিজ্যুয়াল ও প্রম্পট</h3>
+        <p id="imageDesc">"ইমেজ আইডিয়া দাও" বা কোনো ছবির বর্ণনা লিখলে এখানে সুন্দর ইমেজ আইডিয়া তৈরি হবে।</p>
+      </div>
     </div>
 
     <!-- চ্যাট বক্স -->
     <div class="chat-box" id="chatBox">
       <div class="message bot-msg">
-        নমস্কার! আমি ARYAN AI। আজ আমি আপনাকে কী কাজে সাহায্য করতে পারি?
+        নমস্কার! আমি ARYAN AI। আপনি আমার সাথে কথা বলতে পারেন, প্রশ্ন করতে পারেন বা এআই ইমেজ আইডিয়া চাইতে পারেন।
       </div>
     </div>
 
     <!-- কুইক বাটন -->
     <div class="quick-buttons">
-      <button class="quick-btn" onclick="quickAsk('নতুন ওয়েবসাইট বা অ্যাপের আইডিয়া দাও')">নতুন আইডিয়া</button>
-      <button class="quick-btn" onclick="quickAsk('ভিডিও বা কন্টেন্ট তৈরির সহজ আইডিয়া দাও')">কন্টেন্ট ও ভিডিও</button>
-      <button class="quick-btn" onclick="quickAsk('দৈনন্দিন কাজের সহজ পরিকল্পনা দাও')">সহজ উত্তর</button>
+      <button class="quick-btn" onclick="quickAsk('আমার সাথে কথা বলো এবং পরামর্শ দাও')">কথা বলো</button>
+      <button class="quick-btn" onclick="quickAsk('একটি সুন্দর এআই ইমেজ আইডিয়া ও প্রম্পট দাও')">এআই ইমেজ</button>
+      <button class="quick-btn" onclick="quickAsk('নতুন ভিডিও ও কন্টেন্ট আইডিয়া দাও')">ভিডিও আইডিয়া</button>
+      <button class="quick-btn" onclick="quickAsk('দৈনন্দিন কাজের সহজ উত্তর দাও')">সব উত্তর</button>
     </div>
 
-    <!-- প্রশ্ন লেখার বক্স -->
+    <!-- ইনপুট ও মাইক -->
     <div class="input-area">
-      <input type="text" id="userInput" placeholder="আপনার প্রশ্ন এখানে লিখুন..." onkeypress="handleKey(event)" />
-      <button onclick="sendMessage()">পাঠান</button>
+      <input type="text" id="userInput" placeholder="লিখুন বা কথা বলুন..." onkeypress="handleKey(event)" />
+      <button class="mic-btn" id="micBtn" onclick="startListening()" title="কথা বলে প্রশ্ন করুন">🎙️</button>
+      <button class="send-btn" onclick="sendMessage()">পাঠান</button>
     </div>
   </div>
 
   <script>
     const chatBox = document.getElementById("chatBox");
     const userInput = document.getElementById("userInput");
+    const aiAvatar = document.getElementById("aiAvatar");
+    const statusText = document.getElementById("statusText");
+    const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+    const imageTitle = document.getElementById("imageTitle");
+    const imageDesc = document.getElementById("imageDesc");
+
+    let speakEnabled = true;
+
+    function toggleSpeak() {
+      speakEnabled = !speakEnabled;
+      voiceToggleBtn.textContent = speakEnabled ? "কথা বলা: চালু" : "কথা বলা: বন্ধ";
+      if (!speakEnabled && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!speakEnabled || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "bn-BD";
+        utter.onstart = () => {
+          aiAvatar.classList.add("speaking");
+          statusText.textContent = "কথা বলছে...";
+        };
+        utter.onend = () => {
+          aiAvatar.classList.remove("speaking");
+          statusText.textContent = "রেডি · কথা বলার জন্য প্রস্তুত";
+        };
+        utter.onerror = () => {
+          aiAvatar.classList.remove("speaking");
+          statusText.textContent = "রেডি · কথা বলার জন্য প্রস্তুত";
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        aiAvatar.classList.remove("speaking");
+      }
+    }
+
+    function updateImageCard(topic) {
+      imageTitle.textContent = "এআই ইমেজ আইডিয়া: " + topic;
+      imageDesc.textContent = "সিনেমাটিক আলো, পরিষ্কার ব্যাকগ্রাউন্ড ও রঙিন থিমসহ '" + topic + "' বিষয়ক ইমেজ প্রম্পট প্রস্তুত।";
+    }
 
     function addMessage(text, className) {
       const msg = document.createElement("div");
@@ -267,20 +434,20 @@
     function getReply(question) {
       const q = question.toLowerCase();
 
-      if (q.includes("আইডিয়া") || q.includes("idea")) {
-        return "নতুন আইডিয়া: আপনি ছোট ছোট সমস্যার সমাধান দেয় এমন একটি বাংলা ওয়েব অ্যাপ বা ইউটিউব/ফেসবুক সিরিজ শুরু করতে পারেন। কোন বিষয়ে আইডিয়া চান বলুন?";
-      }
-      if (q.includes("ভিডিও") || q.includes("কন্টেন্ট") || q.includes("video")) {
-        return "কন্টেন্ট ও ভিডিও আইডিয়া: ১) মজার ছোট গল্প বা অ্যানিমেশন স্ক্রিপ্ট, ২) দৈনন্দিন দরকারি টিপস, ৩) সহজ ভাষায় নতুন প্রযুক্তির ব্যবহার।";
-      }
-      if (q.includes("পরিকল্পনা") || q.includes("সহজ উত্তর") || q.includes("কাজ")) {
-        return "সহজ পরামর্শ: দিনের সবচেয়ে জরুরি ২টি কাজ আগে ঠিক করে নিন, তারপর ধাপে ধাপে শেষ করুন। আপনি এখন কোন কাজটি করতে চান?";
-      }
-      if (q.includes("কেমন আছ") || q.includes("হ্যালো") || q.includes("হাই") || q.includes("সালাম") || q.includes("নমস্কার")) {
-        return "আমি ভালো আছি! বলুন, আজ আপনাকে কোন বিষয়ে সাহায্য করব?";
+      if (q.includes("ইমেজ") || q.includes("ছবি") || q.includes("image")) {
+        updateImageCard(question);
+        return "এআই ইমেজ আইডিয়া: আপনি যে দৃশ্য চান (যেমন—রঙিন কার্টুন, সিনেম্যাটিক পোর্ট্রেট বা প্রাকৃতিক দৃশ্য), তার আলো, রঙ ও পরিবেশ পরিষ্কারভাবে লিখলে দারুণ ইমেজ প্রম্পট তৈরি করা যায়।";
       }
 
-      return "আপনার প্রশ্নটি পেয়েছি: \"" + question + "\"। এটি এখন প্রাথমিক ভার্সনে আছে—পরের ধাপে এতে পূর্ণাঙ্গ এআই উত্তর যুক্ত করা হবে।";
+      if (q.includes("ভিডিও") || q.includes("কন্টেন্ট") || q.includes("video")) {
+        return "ভিডিও ও কন্টেন্ট আইডিয়া: ছোট মজার গল্প, সহজ টিপস বা রঙিন অ্যানিমেশন দৃশ্য দিয়ে দর্শকের মনোযোগ ধরে রাখা সহজ হয়।";
+      }
+
+      if (q.includes("কথা") || q.includes("কেমন আছ") || q.includes("হ্যালো") || q.includes("নমস্কার") || q.includes("সালাম")) {
+        return "আমি একদম ঠিক আছি! আমি আপনার সাথে কথা বলতে ও সাহায্য করতে প্রস্তুত। বলুন, আজ কী নিয়ে কথা বলব?";
+      }
+
+      return "আপনার প্রশ্ন: \"" + question + "\"। আমি উত্তর দিচ্ছি—সহজভাবে বললে, আপনি যেকোনো বিষয় ছোট ধাপে ভাগ করে কাজ করলে ফলাফল দ্রুত ও সুন্দর আসে।";
     }
 
     function sendMessage() {
@@ -289,11 +456,16 @@
 
       addMessage(text, "user-msg");
       userInput.value = "";
+      statusText.textContent = "উত্তর ভাবছে...";
 
       setTimeout(() => {
         const reply = getReply(text);
         addMessage(reply, "bot-msg");
-      }, 300);
+        speakText(reply);
+        if (!speakEnabled || !("speechSynthesis" in window)) {
+          statusText.textContent = "রেডি · কথা বলার জন্য প্রস্তুত";
+        }
+      }, 350);
     }
 
     function quickAsk(text) {
@@ -305,6 +477,37 @@
       if (event.key === "Enter") {
         sendMessage();
       }
+    }
+
+    function startListening() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        addMessage("এই ব্রাউজারে সরাসরি মাইক্রোফোন ভয়েস সাপোর্ট নেই—আপনি লিখে বা বাটনে চেপে প্রশ্ন করতে পারেন।", "bot-msg");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "bn-BD";
+      statusText.textContent = "শুনছি... কথা বলুন";
+      aiAvatar.classList.add("speaking");
+
+      recognition.onresult = (event) => {
+        const spokenText = event.results[0][0].transcript;
+        userInput.value = spokenText;
+        aiAvatar.classList.remove("speaking");
+        sendMessage();
+      };
+
+      recognition.onerror = () => {
+        aiAvatar.classList.remove("speaking");
+        statusText.textContent = "রেডি · কথা বলার জন্য প্রস্তুত";
+      };
+
+      recognition.onend = () => {
+        aiAvatar.classList.remove("speaking");
+      };
+
+      recognition.start();
     }
 
     if ("serviceWorker" in navigator) {
