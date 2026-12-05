@@ -1,21 +1,315 @@
-<!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>ARYAN AI</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#172941;--line:#293a52;--text:#f3f6fb;--muted:#a8b5c7;--accent:#8aa7ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172944,#0b1220 55%);color:var(--text);font-family:system-ui,sans-serif}.app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:16px 14px 24px}header{display:flex;align-items:center;gap:12px;padding:10px 2px 18px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#8aa7ff,#5b67dc);display:grid;place-items:center;font-weight:900;color:#071225;font-size:20px}h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}.status{margin-left:auto;border:1px solid #315545;background:#123328;color:#9af0c6;border-radius:99px;padding:6px 10px;font-size:11px}.welcome,.chat{border:1px solid var(--line);border-radius:20px}.welcome{background:linear-gradient(145deg,#172941,#121d2e);padding:18px;margin-bottom:14px}.welcome h2{font-size:19px;margin:0 0 8px}.welcome p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}.notice{font-size:12px;color:#f4d79b;background:#392e1b;border:1px solid #66502b;border-radius:12px;padding:10px 12px;margin-bottom:14px;line-height:1.55}.chat{flex:1;min-height:250px;background:#0e1828;padding:14px;overflow:auto}.msg{max-width:90%;padding:11px 13px;border-radius:16px;margin:8px 0;white-space:pre-wrap;line-height:1.55;font-size:14px}.bot{background:#1a2940;border:1px solid #2b3e59;border-top-left-radius:5px}.user{background:#344b82;margin-left:auto;border-top-right-radius:5px}.composer{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#152338;color:var(--text);border:1px solid var(--line);border-radius:15px;padding:14px;font-size:15px}button{border:0;border-radius:14px;background:var(--accent);color:#081225;font-weight:800;padding:0 18px;font-size:14px}.quick{display:flex;gap:8px;overflow:auto;padding:12px 0 4px}.quick button{white-space:nowrap;background:#1a2940;color:#dce6ff;border:1px solid var(--line);padding:9px 12px;font-weight:600}.footer{text-align:center;color:#8292a8;font-size:11px;padding-top:12px}
-</style></head><body><main class="app">
-<header><div class="logo">A</div><div><h1>ARYAN AI</h1><div class="sub">আপনার বাংলা AI সহকারী</div></div><div class="status">Version 0.1 · Demo</div></header>
-<section class="welcome"><h2>স্বাগতম! আমি ARYAN AI</h2><p>আপনার AI Assistant-এর প্রথম সংস্করণ। এখানে চ্যাট ইন্টারফেস পরীক্ষা করতে পারবেন। পরের ধাপে নিরাপদ AI সংযোগ যুক্ত করব।</p></section>
-<div class="notice">এটি এখন Demo Mode। নিচের উত্তরগুলো নমুনা—এখনো কোনো আসল AI Model বা Internet Search যুক্ত নেই।</div>
-<section id="chat" class="chat" aria-live="polite"><div class="msg bot">নমস্কার! আমি ARYAN AI-এর প্রাথমিক সংস্করণ। আপনি কী তৈরি করতে চান?</div></section>
-<div class="quick"><button type="button" data-prompt="আমাকে একটি ওয়েবসাইট তৈরির পরিকল্পনা দাও।">ওয়েবসাইট পরিকল্পনা</button><button type="button" data-prompt="একটি YouTube ভিডিওর আইডিয়া দাও।">ভিডিও আইডিয়া</button><button type="button" data-prompt="AI কীভাবে কাজ করে সহজ ভাষায় বোঝাও।">AI শেখা</button></div>
-<form id="form" class="composer"><input id="message" autocomplete="off" placeholder="এখানে আপনার প্রশ্ন লিখুন..." aria-label="আপনার প্রশ্ন"><button type="submit">পাঠান</button></form>
-<div class="footer">ARYAN AI · প্রথম UI Demo</div></main>
-<script>
-const chat=document.getElementById('chat'),input=document.getElementById('message');
-function addMessage(t,w){const e=document.createElement('div');e.className='msg '+w;e.textContent=t;chat.appendChild(e);chat.scrollTop=chat.scrollHeight}
-function reply(t){let s=t.toLowerCase();if(s.includes('ওয়েবসাইট')||s.includes('website'))return 'ওয়েবসাইট তৈরির ধাপ: (১) উদ্দেশ্য ঠিক করা, (২) পেজের নকশা, (৩) HTML/CSS/JavaScript, (৪) পরীক্ষা, (৫) অনলাইনে প্রকাশ।';if(s.includes('ভিডিও')||s.includes('youtube'))return 'ভিডিও আইডিয়ার জন্য বিষয়, দর্শক, দৈর্ঘ্য ও ভাষা ঠিক করতে হবে। পরের ধাপে Creative Studio তৈরি করব।';if(s.includes('ai'))return 'AI উদাহরণ ও ডেটা থেকে প্যাটার্ন শিখে লেখা, ছবি বা শব্দ তৈরি করতে পারে। AI-এর উত্তর ভুলও হতে পারে, তাই গুরুত্বপূর্ণ তথ্য যাচাই করবেন।';return 'আপনার বার্তা পেয়েছি। এটি Demo Mode, তাই এখনো আসল AI-এর মতো উত্তর দিতে পারছি না। পরের ধাপে নিরাপদ Backend-এর মাধ্যমে AI যুক্ত করব।'}
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();let v=input.value.trim();if(!v)return;addMessage(v,'user');input.value='';setTimeout(()=>addMessage(reply(v),'bot'),200)});
-document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;input.focus()}));
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARYAN AI — আমার বাংলা এআই অ্যাসিস্টেন্ট</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    }
+
+    body {
+      background-color: #0b1120;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #6366f1, #818cf8);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      color: #0b1120;
+    }
+
+    .title-group h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .title-group p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .badge {
+      background-color: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .welcome-card {
+      background-color: #131c31;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .welcome-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .demo-note {
+      background-color: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      color: #fcd34d;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .chat-box {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 240px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      max-width: 86%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      word-wrap: break-word;
+    }
+
+    .bot-msg {
+      background-color: #1e293b;
+      color: #f1f5f9;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .user-msg {
+      background-color: #4f46e5;
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .quick-buttons {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .quick-buttons::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .quick-btn:active {
+      background-color: #334155;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .input-area input {
+      flex: 1;
+      background-color: #131c31;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: #f8fafc;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-area input::placeholder {
+      color: #64748b;
+    }
+
+    .input-area button {
+      background-color: #818cf8;
+      color: #0b1120;
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .input-area button:active {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- উপরের অংশ -->
+    <div class="header">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div class="title-group">
+          <h1>ARYAN AI</h1>
+          <p>আমার পার্সোনাল বাংলা এআই অ্যাসিস্টেন্ট</p>
+        </div>
+      </div>
+      <div class="badge">ভার্সন ১.০ · বাংলা</div>
+    </div>
+
+    <!-- স্বাগত কার্ড -->
+    <div class="welcome-card">
+      <h2>স্বাগতম! আমি ARYAN AI</h2>
+      <p>আপনার সহজ বাংলা এআই অ্যাসিস্টেন্ট। এখানে আপনি সহজ ভাষায় যেকোনো প্রশ্ন করতে পারেন এবং আইডিয়া বা উত্তর পেতে পারেন।</p>
+    </div>
+
+    <!-- ছোট নোট -->
+    <div class="demo-note">
+      এটি এখন সহজ বাংলা ইন্টারফেস ভার্সন। নিচের বাটনে চাপ দিয়ে বা প্রশ্ন লিখে এখনই উত্তর পরীক্ষা করে দেখতে পারেন।
+    </div>
+
+    <!-- চ্যাট বক্স -->
+    <div class="chat-box" id="chatBox">
+      <div class="message bot-msg">
+        নমস্কার! আমি ARYAN AI। আজ আমি আপনাকে কী কাজে সাহায্য করতে পারি?
+      </div>
+    </div>
+
+    <!-- কুইক বাটন -->
+    <div class="quick-buttons">
+      <button class="quick-btn" onclick="quickAsk('নতুন ওয়েবসাইট বা অ্যাপের আইডিয়া দাও')">নতুন আইডিয়া</button>
+      <button class="quick-btn" onclick="quickAsk('ভিডিও বা কন্টেন্ট তৈরির সহজ আইডিয়া দাও')">কন্টেন্ট ও ভিডিও</button>
+      <button class="quick-btn" onclick="quickAsk('দৈনন্দিন কাজের সহজ পরিকল্পনা দাও')">সহজ উত্তর</button>
+    </div>
+
+    <!-- প্রশ্ন লেখার বক্স -->
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="আপনার প্রশ্ন এখানে লিখুন..." onkeypress="handleKey(event)" />
+      <button onclick="sendMessage()">পাঠান</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const userInput = document.getElementById("userInput");
+
+    function addMessage(text, className) {
+      const msg = document.createElement("div");
+      msg.className = "message " + className;
+      msg.textContent = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getReply(question) {
+      const q = question.toLowerCase();
+
+      if (q.includes("আইডিয়া") || q.includes("idea")) {
+        return "নতুন আইডিয়া: আপনি ছোট ছোট সমস্যার সমাধান দেয় এমন একটি বাংলা ওয়েব অ্যাপ বা ইউটিউব/ফেসবুক সিরিজ শুরু করতে পারেন। কোন বিষয়ে আইডিয়া চান বলুন?";
+      }
+      if (q.includes("ভিডিও") || q.includes("কন্টেন্ট") || q.includes("video")) {
+        return "কন্টেন্ট ও ভিডিও আইডিয়া: ১) মজার ছোট গল্প বা অ্যানিমেশন স্ক্রিপ্ট, ২) দৈনন্দিন দরকারি টিপস, ৩) সহজ ভাষায় নতুন প্রযুক্তির ব্যবহার।";
+      }
+      if (q.includes("পরিকল্পনা") || q.includes("সহজ উত্তর") || q.includes("কাজ")) {
+        return "সহজ পরামর্শ: দিনের সবচেয়ে জরুরি ২টি কাজ আগে ঠিক করে নিন, তারপর ধাপে ধাপে শেষ করুন। আপনি এখন কোন কাজটি করতে চান?";
+      }
+      if (q.includes("কেমন আছ") || q.includes("হ্যালো") || q.includes("হাই") || q.includes("সালাম") || q.includes("নমস্কার")) {
+        return "আমি ভালো আছি! বলুন, আজ আপনাকে কোন বিষয়ে সাহায্য করব?";
+      }
+
+      return "আপনার প্রশ্নটি পেয়েছি: \"" + question + "\"। এটি এখন প্রাথমিক ভার্সনে আছে—পরের ধাপে এতে পূর্ণাঙ্গ এআই উত্তর যুক্ত করা হবে।";
+    }
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      addMessage(text, "user-msg");
+      userInput.value = "";
+
+      setTimeout(() => {
+        const reply = getReply(text);
+        addMessage(reply, "bot-msg");
+      }, 300);
+    }
+
+    function quickAsk(text) {
+      userInput.value = text;
+      sendMessage();
+    }
+
+    function handleKey(event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
