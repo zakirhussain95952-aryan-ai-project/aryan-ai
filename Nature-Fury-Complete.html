@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Action Nature Arena - Animated Edition</title>
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+body {
+  background: #0b132b;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 10;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.75);
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+canvas {
+  background: #1b4332;
+  border: 3px solid #38bdf8;
+  border-radius: 10px;
+  touch-action: none;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+#blockScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #020617;
+  color: #f87171;
+  z-index: 50;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+#blockScreen p {
+  margin-top: 12px;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+#restartBtn {
+  display: none;
+  position: fixed;
+  bottom: 28px;
+  padding: 12px 26px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #22c55e;
+  color: #052e16;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+}
+
+  </style>
+</head>
+<body>
+  <div id="blockScreen">
+    <h2>ডিভাইস সাপোর্ট করে না</h2>
+    <p>এই গেমটি শুধুমাত্র ৪ জিবি-র বেশি র‍্যাম যুক্ত ডিভাইসের জন্য তৈরি।<br>৪ জিবি বা তার কম র‍্যামের ফোনে এটি চলবে না।</p>
+  </div>
+
+  <div id="hud">
+    <div>স্কোর: <span id="score">0</span></div>
+    <div>হেলথ: <span id="hp">100</span></div>
+    <div>ওয়েভ: <span id="wave">1</span></div>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+  <button id="restartBtn" onclick="restartGame()">আবার খেলুন</button>
+
+  <script>
+// Custom Graphics & Procedural Animations for Character, Water, Trees, Rocks & Animals
+const GameGraphics = {
+  drawWaterRiver(ctx, width, height, time) {
+    const riverY = height * 0.72;
+    const riverH = height * 0.22;
+    const grad = ctx.createLinearGradient(0, riverY, 0, riverY + riverH);
+    grad.addColorStop(0, "#0284c7");
+    grad.addColorStop(0.5, "#0369a1");
+    grad.addColorStop(1, "#075985");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, riverY, width, riverH);
+
+    // Animated water ripples/waves
+    ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
+    ctx.lineWidth = 2;
+    for (let row = 0; row < 4; row++) {
+      const y = riverY + 18 + row * 24;
+      ctx.beginPath();
+      for (let x = 0; x <= width; x += 20) {
+        const wave = Math.sin(x * 0.03 + time * 3 + row) * 3;
+        if (x === 0) ctx.moveTo(x, y + wave);
+        else ctx.lineTo(x, y + wave);
+      }
+      ctx.stroke();
+    }
+  },
+
+  drawTree(ctx, x, y, scale, time) {
+    const sway = Math.sin(time * 2 + x * 0.05) * 3;
+    // Shadow
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 18 * scale, 18 * scale, 7 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Trunk
+    ctx.fillStyle = "#5c3a21";
+    ctx.fillRect(x - 5 * scale, y - 10 * scale, 10 * scale, 28 * scale);
+
+    // Animated Leaves Canopy
+    ctx.fillStyle = "#2d6a4f";
+    ctx.beginPath();
+    ctx.arc(x + sway, y - 18 * scale, 22 * scale, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#40916c";
+    ctx.beginPath();
+    ctx.arc(x - 10 * scale + sway, y - 12 * scale, 16 * scale, 0, Math.PI * 2);
+    ctx.arc(x + 10 * scale + sway, y - 12 * scale, 16 * scale, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#52b788";
+    ctx.beginPath();
+    ctx.arc(x + sway, y - 24 * scale, 14 * scale, 0, Math.PI * 2);
+    ctx.fill();
+  },
+
+  drawRock(ctx, x, y, size) {
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.4, size * 0.9, size * 0.35, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#64748b";
+    ctx.beginPath();
+    ctx.moveTo(x - size, y + size * 0.3);
+    ctx.lineTo(x - size * 0.6, y - size * 0.5);
+    ctx.lineTo(x + size * 0.2, y - size * 0.6);
+    ctx.lineTo(x + size, y + size * 0.2);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.6, y - size * 0.5);
+    ctx.lineTo(x + size * 0.2, y - size * 0.6);
+    ctx.lineTo(x, y);
+    ctx.closePath();
+    ctx.fill();
+  },
+
+  drawAnimal(ctx, animal, time) {
+    // Deer / Wildlife animated sprite
+    const hop = Math.abs(Math.sin(time * 6 + animal.phase)) * 3;
+    const x = animal.x;
+    const y = animal.y - hop;
+    const dir = animal.vx >= 0 ? 1 : -1;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(dir, 1);
+
+    // Legs
+    ctx.strokeStyle = "#78350f";
+    ctx.lineWidth = 2.5;
+    const legSwing = Math.sin(time * 8 + animal.phase) * 4;
+    ctx.beginPath();
+    ctx.moveTo(-7, 6); ctx.lineTo(-7 + legSwing, 14);
+    ctx.moveTo(7, 6); ctx.lineTo(7 - legSwing, 14);
+    ctx.stroke();
+
+    // Body
+    ctx.fillStyle = "#d97706";
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 12, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Head & Ears
+    ctx.beginPath();
+    ctx.arc(11, -5, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fef3c7";
+    ctx.beginPath();
+    ctx.arc(12, -5, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  },
+
+  drawHero(ctx, player, time) {
+    const walkBob = player.moving ? Math.sin(time * 14) * 3 : 0;
+    const legSwing = player.moving ? Math.sin(time * 14) * 6 : 0;
+    const x = player.x;
+    const y = player.y + walkBob;
+
+    // Ground shadow
+    ctx.fillStyle = "rgba(0,0,0,0.35)";
+    ctx.beginPath();
+    ctx.ellipse(x, player.y + 18, 14, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Animated Legs
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x - 5, y + 6); ctx.lineTo(x - 5 - legSwing, y + 17);
+    ctx.moveTo(x + 5, y + 6); ctx.lineTo(x + 5 + legSwing, y + 17);
+    ctx.stroke();
+
+    // Armor Torso
+    ctx.fillStyle = "#0ea5e9";
+    ctx.fillRect(x - 10, y - 8, 20, 16);
+
+    // Head & Helmet
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath();
+    ctx.arc(x, y - 14, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath();
+    ctx.arc(x, y - 16, 8, Math.PI, 0);
+    ctx.fill();
+
+    // Gun / Weapon pointing toward aimAngle
+    ctx.save();
+    ctx.translate(x, y - 2);
+    ctx.rotate(player.aimAngle);
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(4, -3, 18, 6);
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(18, -2, 4, 4);
+    ctx.restore();
+  },
+
+  drawEnemy(ctx, en, time) {
+    const pulse = Math.sin(time * 10 + en.x * 0.1) * 2;
+    const x = en.x;
+    const y = en.y + pulse;
+
+    ctx.fillStyle = "rgba(0,0,0,0.3)";
+    ctx.beginPath();
+    ctx.ellipse(x, en.y + 16, 13, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Monster Body
+    ctx.fillStyle = "#e11d48";
+    ctx.beginPath();
+    ctx.arc(x, y, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Glowing Eyes
+    ctx.fillStyle = "#fef08a";
+    ctx.fillRect(x - 6, y - 4, 4, 4);
+    ctx.fillRect(x + 2, y - 4, 4, 4);
+  }
+};
+
+  </script>
+  <script>
+// --- ১. ৪ জিবি-র নিচে র‍্যাম চেক ---
+const deviceRam = navigator.deviceMemory;
+if (typeof deviceRam === "number" && deviceRam <= 4) {
+  document.getElementById("blockScreen").style.display = "flex";
+  throw new Error("Blocked: RAM <= 4GB");
+}
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const scoreEl = document.getElementById("score");
+const hpEl = document.getElementById("hp");
+const waveEl = document.getElementById("wave");
+const restartBtn = document.getElementById("restartBtn");
+
+function resizeCanvas() {
+  canvas.width = Math.min(window.innerWidth - 20, 960);
+  canvas.height = Math.min(window.innerHeight - 80, 600);
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+// --- ২. গেম স্টেট ও পরিবেশের বস্তু (গাছ, পাথর, প্রাণী) ---
+let score = 0;
+let wave = 1;
+let gameOver = false;
+let time = 0;
+const keys = {};
+
+const player = {
+  x: canvas.width / 2,
+  y: canvas.height * 0.45,
+  size: 16,
+  speed: 4.2,
+  hp: 100,
+  moving: false,
+  aimAngle: 0
+};
+
+const trees = [
+  { x: 110, y: 120, scale: 1.1 },
+  { x: 260, y: 95, scale: 0.9 },
+  { x: 740, y: 130, scale: 1.2 },
+  { x: 830, y: 260, scale: 1.0 },
+  { x: 140, y: 340, scale: 1.05 }
+];
+
+const rocks = [
+  { x: 350, y: 210, size: 18 },
+  { x: 610, y: 310, size: 22 },
+  { x: 210, y: 410, size: 16 }
+];
+
+const animals = [
+  { x: 180, y: 200, vx: 0.9, phase: 0 },
+  { x: 680, y: 220, vx: -0.8, phase: 2.1 }
+];
+
+const bullets = [];
+const enemies = [];
+let enemyTimer = 0;
+
+// --- ৩. কন্ট্রোল (কিবোর্ড + টাচ/মাউস) ---
+window.addEventListener("keydown", (e) => (keys[e.key.toLowerCase()] = true));
+window.addEventListener("keyup", (e) => (keys[e.key.toLowerCase()] = false));
+
+canvas.addEventListener("pointermove", (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const tx = e.clientX - rect.left;
+  const ty = e.clientY - rect.top;
+  player.aimAngle = Math.atan2(ty - player.y, tx - player.x);
+});
+
+function shootTowards(targetX, targetY) {
+  if (gameOver) return;
+  const angle = Math.atan2(targetY - player.y, targetX - player.x);
+  player.aimAngle = angle;
+  bullets.push({
+    x: player.x + Math.cos(angle) * 18,
+    y: player.y + Math.sin(angle) * 18,
+    vx: Math.cos(angle) * 9.5,
+    vy: Math.sin(angle) * 9.5,
+    radius: 5
+  });
+}
+
+canvas.addEventListener("pointerdown", (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const tx = e.clientX - rect.left;
+  const ty = e.clientY - rect.top;
+  const angle = Math.atan2(ty - player.y, tx - player.x);
+  player.x += Math.cos(angle) * 16;
+  player.y += Math.sin(angle) * 16;
+  player.moving = true;
+  shootTowards(tx, ty);
+});
+
+function spawnEnemy() {
+  const edge = Math.floor(Math.random() * 4);
+  let x, y;
+  if (edge === 0) { x = Math.random() * canvas.width; y = -20; }
+  else if (edge === 1) { x = canvas.width + 20; y = Math.random() * canvas.height; }
+  else if (edge === 2) { x = Math.random() * canvas.width; y = canvas.height + 20; }
+  else { x = -20; y = Math.random() * canvas.height; }
+
+  enemies.push({
+    x, y,
+    size: 16,
+    speed: 1.5 + Math.min(wave * 0.25, 2.5)
+  });
+}
+
+function restartGame() {
+  score = 0;
+  wave = 1;
+  player.hp = 100;
+  player.x = canvas.width / 2;
+  player.y = canvas.height * 0.45;
+  bullets.length = 0;
+  enemies.length = 0;
+  gameOver = false;
+  scoreEl.textContent = score;
+  hpEl.textContent = player.hp;
+  waveEl.textContent = wave;
+  restartBtn.style.display = "none";
+  requestAnimationFrame(gameLoop);
+}
+
+// --- ৪. আপডেট ও রেন্ডার লুপ ---
+function update() {
+  if (gameOver) return;
+  time += 0.016;
+
+  let dx = 0, dy = 0;
+  if (keys["w"] || keys["arrowup"]) dy -= 1;
+  if (keys["s"] || keys["arrowdown"]) dy += 1;
+  if (keys["a"] || keys["arrowleft"]) dx -= 1;
+  if (keys["d"] || keys["arrowright"]) dx += 1;
+
+  if (dx !== 0 || dy !== 0) {
+    const len = Math.hypot(dx, dy);
+    player.x += (dx / len) * player.speed;
+    player.y += (dy / len) * player.speed;
+    player.moving = true;
+  } else {
+    player.moving = false;
+  }
+
+  player.x = Math.max(24, Math.min(canvas.width - 24, player.x));
+  player.y = Math.max(24, Math.min(canvas.height - 24, player.y));
+
+  // প্রাণী (হরিণ) চলাচল অ্যানিমেশন
+  animals.forEach((a) => {
+    a.x += a.vx;
+    if (a.x < 60 || a.x > canvas.width - 60) a.vx *= -1;
+  });
+
+  // বুলেট আপডেট
+  for (let i = bullets.length - 1; i >= 0; i--) {
+    const b = bullets[i];
+    b.x += b.vx;
+    b.y += b.vy;
+    if (b.x < 0 || b.x > canvas.width || b.y < 0 || b.y > canvas.height) {
+      bullets.splice(i, 1);
+    }
+  }
+
+  // এনিমি স্পন ও আপডেট
+  enemyTimer++;
+  const spawnRate = Math.max(25, 60 - wave * 5);
+  if (enemyTimer % spawnRate === 0) spawnEnemy();
+
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    const en = enemies[i];
+    const angle = Math.atan2(player.y - en.y, player.x - en.x);
+    en.x += Math.cos(angle) * en.speed;
+    en.y += Math.sin(angle) * en.speed;
+
+    if (Math.hypot(player.x - en.x, player.y - en.y) < player.size + en.size) {
+      player.hp -= 10;
+      hpEl.textContent = Math.max(0, player.hp);
+      enemies.splice(i, 1);
+      if (player.hp <= 0) {
+        gameOver = true;
+        restartBtn.style.display = "block";
+      }
+      continue;
+    }
+
+    for (let j = bullets.length - 1; j >= 0; j--) {
+      const b = bullets[j];
+      if (Math.hypot(b.x - en.x, b.y - en.y) < en.size + b.radius) {
+        enemies.splice(i, 1);
+        bullets.splice(j, 1);
+        score += 10;
+        wave = Math.floor(score / 100) + 1;
+        scoreEl.textContent = score;
+        waveEl.textContent = wave;
+        break;
+      }
+    }
+  }
+}
+
+function draw() {
+  // সবুজ ঘাসের মাঠ
+  ctx.fillStyle = "#1b4332";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // নদীর প্রবাহমান পানি
+  GameGraphics.drawWaterRiver(ctx, canvas.width, canvas.height, time);
+
+  // পাথর ও বোল্ডার
+  rocks.forEach((r) => GameGraphics.drawRock(ctx, r.x, r.y, r.size));
+
+  // বন্যপ্রাণী (হরিণ)
+  animals.forEach((a) => GameGraphics.drawAnimal(ctx, a, time));
+
+  // বাতাসে দুলতে থাকা গাছপালা
+  trees.forEach((t) => GameGraphics.drawTree(ctx, t.x, t.y, t.scale, time));
+
+  // হিরো ক্যারেক্টার (হাঁটা ও অস্ত্রের অ্যানিমেশন সহ)
+  GameGraphics.drawHero(ctx, player, time);
+
+  // বুলেট
+  ctx.fillStyle = "#facc15";
+  bullets.forEach((b) => {
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // এনিমি
+  enemies.forEach((en) => GameGraphics.drawEnemy(ctx, en, time));
+
+  if (gameOver) {
+    ctx.fillStyle = "rgba(2, 6, 23, 0.8)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "bold 32px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2 - 10);
+    ctx.font = "20px Arial";
+    ctx.fillText("মোট স্কোর: " + score, canvas.width / 2, canvas.height / 2 + 28);
+  }
+}
+
+function gameLoop() {
+  update();
+  draw();
+  if (!gameOver) requestAnimationFrame(gameLoop);
+}
+
+requestAnimationFrame(gameLoop);
+
+  </script>
+</body>
+</html>
